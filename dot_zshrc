@@ -37,3 +37,9 @@ eval "$(pyenv init -)"
 [ -s "$HOME/.bun/_bun" ] && source "$HOME/.bun/_bun"
 
 # fnm — PATH + `fnm env` now in .zshenv (covers interactive + agent shells)
+
+# AsyncAPI CLI autocomplete
+[ -f "$HOME/Library/Caches/@asyncapi/cli/autocomplete/zsh_setup" ] && source "$HOME/Library/Caches/@asyncapi/cli/autocomplete/zsh_setup"
+
+# LM Studio CLI (lms)
+export PATH="$PATH:$HOME/.lmstudio/bin"
