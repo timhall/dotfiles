@@ -112,8 +112,14 @@
     },
   },
   "edit_predictions": {
-    "provider": "zed",
-    "mode": "subtle",
+    "open_ai_compatible_api": {
+      "max_output_tokens": 512,
+      "prompt_format": "sweep",
+      "model": "sweep-next-edit-1.5b-mlx",
+      "api_url": "http://localhost:1235/v1/completions"
+    },
+    "provider": "open_ai_compatible_api",
+    "mode": "subtle"
   },
   "theme": {
     "mode": "system",
