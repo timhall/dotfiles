@@ -6,8 +6,6 @@
   "permissions": {
     "allow": [
       "Read(~/**)",
-      "Read(~/.config/pa-test/**)",
-      "Read(//Users/tim.hall/.config/pa-test/**)",
       "Bash(pa-test:*)",
       "Bash(ls:*)",
       "Bash(cat:*)",
@@ -122,6 +120,7 @@
     "enabled": true,
     "autoAllowBashIfSandboxed": true,
     "allowUnsandboxedCommands": true,
+    "enableWeakerNetworkIsolation": true,
     "network": {
       "allowedDomains": [
         "registry.npmjs.org",
@@ -135,7 +134,14 @@
       ]
     },
     "filesystem": {
-      "allowWrite": ["~/.local/state/fnm_multishells", "~/.local/share/chezmoi"]
+      "allowWrite": [
+        "~/.local/state/fnm_multishells",
+        "~/.local/share/chezmoi",
+        "~/Library/pnpm",
+        "~/Library/Caches/pnpm",
+        "~/Library/Application Support/Delta/worktrees/*/*.git"{{ if stat (joinPath .chezmoi.homeDir ".config/dotfiles-work") }},
+        "~/dev/postman-eng/*/.delta/clones/*/*.git"{{ end }}
+      ]
     },
     "credentials": {
       "files": [

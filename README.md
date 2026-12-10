@@ -39,25 +39,29 @@ If you already ran the installer without `-b`, the binary is in `./bin`. Run
 `./bin/chezmoi init --apply timhall` (or `apply -v` if init already completed),
 then delete the stray `bin/` directory.
 
-## No templates
+## Few templates
 
-There are none, and that's deliberate. `chezmoi re-add`, the one command that
-pulls a live edit back into the repo, refuses to touch templates. Every
-templated file therefore leaves that fast path permanently and drifts instead.
+Templates are a last resort. `chezmoi re-add`, the one command that pulls a
+live edit back into the repo, refuses to touch them, so every templated file
+leaves that fast path and drifts instead.
 
 Where something genuinely has to vary, use the tool's own local-override
 mechanism rather than a chezmoi template: git `[include]` and
-`includeIf gitdir:`, zsh `source`, `CLAUDE.md` `@import`, Claude's
-`settings.local.json`. Routing by directory beats routing by machine, because
-it is identical everywhere.
+`includeIf gitdir:`, zsh `source`, `CLAUDE.md` `@import`. Routing by directory
+beats routing by machine, because it is identical everywhere.
 
 A file earns template status only when a value truly differs between machines.
 A path appearing in it is not enough.
 
-The one `.tmpl` in the repo is the package script, and it is not a dotfile: it
-templates only the Brewfile digests that tell chezmoi when to re-run it. Where
-machines genuinely differ, the marker file `~/.config/dotfiles-work` gates the
-work package list, which keeps that difference out of chezmoi's data entirely.
+Two files qualify. The package script templates only the Brewfile digests that
+tell chezmoi when to re-run it. `~/.claude/settings.json` adds work-only
+sandbox paths, because `settings.local.json` is unsynced scratch. Both gate on
+the marker file `~/.config/dotfiles-work`, which keeps the difference out of
+chezmoi's data entirely.
+
+To pull a live edit to `~/.claude/settings.json` back, `re-add` won't work:
+copy the change into `dot_claude/private_settings.json.tmpl` by hand, keeping
+the `{{ if stat ... }}` block intact.
 
 ## Day-to-day
 
